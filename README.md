@@ -1,56 +1,118 @@
-# Jenkins CI/CD Pipeline for Flask Application
-
-This repository demonstrates the setup of a Continuous Integration and Continuous Deployment (CI/CD) pipeline for a Python Flask web application using Jenkins. The pipeline automates the stages of building, testing, and deploying the application.
-
-## Table of Contents
-- [Project Overview](#project-overview)
-- [Prerequisites](#prerequisites)
-- [Pipeline Workflow](#pipeline-workflow)
-- [Project Structure](#project-structure)
-- [Setup Guide](#setup-guide)
+Jenkins CI/CD Pipeline for Flask Application
 
 
-## Project Overview
-This project uses Jenkins to build a CI/CD pipeline that automates testing and deployment for a simple Flask application. The pipeline performs the following steps:
-1. **Build** - Installs dependencies.
-2. **Test** - Runs unit tests for the application.
-3. **Deploy** - Deploys the application to a production server or local environment.
+1. Sample Flask Application Structure
+Below files are in teh github repository: 
+https://github.com/Subhadeep97/Jenkins-CI-CD-pipeline-for-flask-application-main
 
-## Prerequisites
-To run this pipeline, ensure you have the following:
-- **Jenkins** installed and configured.
-- **Python 3.8+** installed.
-- **Git** installed for repository management.
-- **Flask** installed as the application framework.
-- A configured **Jenkins Job** with access to this repository.
+app.py
+requirements.txt
+test_app.py
+2. Jenkinsfile
+3. Jenkins Setup Steps
 
-## Pipeline Workflow
-The pipeline consists of the following stages:
-1. **Clone Repository** - Clones this GitHub repository.
-2. **Install Dependencies** - Uses `pip` to install dependencies specified in `requirements.txt`.
-3. **Run Tests** - Executes unit tests to validate application integrity.
-4. **Build and Deploy** - Deploys the Flask application on a target environment.
 
-## Project Structure
-```plaintext
-Jenkins-CI-CD-pipeline-for-flask-application/
-├── app/
-│   ├── __init__.py             # Initializes the Flask app
-│   ├── main.py                 # Main application file
-│   └── tests/
-│       ├── test_app.py         # Unit tests
-├── requirements.txt            # Python dependencies
-├── Jenkinsfile                 # Jenkins pipeline configuration
-└── README.md                   # Project documentation
+Install Jenkins:
 
-## Install Dependencies
-pip install -r requirements.txt
+# For Ubuntu/Debian
+sudo apt update
+sudo apt sudo apt install openjdk-21-jdk  python3-full python3-venv -y
+wget -q -O - https://pkg.jenkins.io/debian/jenkins.io.key | sudo apt-key add -
+sudo sh -c 'echo deb http://pkg.jenkins.io/debian-stable binary/ > /etc/apt/sources.list.d/jenkins.list'
+sudo apt update
+sudo apt install jenkins
+sudo systemctl start jenkins
+sudo systemctl enable jenkins
 
-##Setup Guide
 
-## Configure Jenkins Pipeline
-Open Jenkins and create a new Pipeline project.
-In the project configuration, point to the repository URL.
-Specify the Jenkinsfile in the repository for pipeline configuration.
+Install Required Plugins:
+Go to Jenkins Dashboard → Manage Jenkins → Manage Plugins
 
-## For Notification , Please refer Notification.docx
+
+**Install these plugins**
+
+Pipeline
+Git
+Email Extension Plugin
+GitHub Integration Plugin
+
+
+4. Configure Jenkins Pipeline
+
+Create New Pipeline Job:
+
+Jenkins Dashboard → New Item → Pipeline → Enter name "jenkins_CI-CD_pipeline"
+
+
+Configure Pipeline:
+
+Under "Pipeline" section:
+Definition: Pipeline script from SCM
+SCM: Git
+Repository URL: Your forked repo URL
+Branch: */main
+
+Configure GitHub Webhook:
+
+In GitHub repo: Settings → Webhooks → Add webhook
+Payload URL: (https://isa-sweatless-joaquin.ngrok-free.dev//github-webhook/)
+Content type: application/json
+Events: Push events Enable GitHub hook trigger for GITScm polling
+
+-- had to install ngrok for using localhost to be added in webhook
+
+
+![alt text](SS3.jpg)
+
+![alt text](SS4-1.jpg)
+
+
+
+Configure Email Notifications:
+
+Manage Jenkins → Configure System → Email Extension Plugin
+SMTP server: smtp.gmail.com (for Gmail)
+Port: 587
+Username/Password: Your email credentials
+able to get the emails when we are going to push anything on this repo.
+
+Flask CI/CD Pipeline with Jenkins
+
+
+**Prerequisites**
+
+Jenkins server with Python 3 installed
+Git configured on Jenkins server
+Email SMTP settings configured
+
+
+**Pipeline Stages**
+
+
+Build: Creates virtual environment and installs Python dependencies
+Test: Runs pytest unit tests in virtual environment
+Deploy: Deploys app to staging environment using virtual environment
+
+
+**Setup Instructions**
+
+
+Fork this repository
+Create Jenkins pipeline job
+Configure webhook for automatic triggering
+Update email address in Jenkinsfile
+
+
+**Pipeline Triggers**
+
+Automatic: Push to main branch
+Manual: Build Now in Jenkins
+
+---------------------------------
+
+**Notifications**
+
+Email sent on build success/failure
+Check Jenkins console output for details
+
+![alt text](SS5.jpg)
