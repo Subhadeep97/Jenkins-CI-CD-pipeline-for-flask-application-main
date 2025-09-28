@@ -116,3 +116,5 @@ Email sent on build success/failure
 Check Jenkins console output for details
 
 ![alt text](SS5.jpg)
+
+![alt text](image.png)
